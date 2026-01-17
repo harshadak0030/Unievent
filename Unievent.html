@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UNIVENT - Event Discovery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; line-height: 1.6; color: #333; background: #f8fafc; overflow-x: hidden; }
+    h1, h2, h3 { font-family: 'Poppins', sans-serif; font-weight: 600; }
+    
+       :root {
+      --header-purple:linear-gradient(135deg, #c4b5fd 0%, #7c3aed 100%);
+      --csi-blue: #3b82f6;
+      --ieee-orange: #f97316;
+      --acm-teal: #14b8a6;
+      --writer-purple: #a855f7;
+      --ecell-green: #22c55e;
+      --gdg-pink: #ec4899;
+      --gfg-red: #ef4444;
+      --student-council-gold: #f59e0b;
+      --primary-gradient: linear-gradient(135deg, #c4b5fd 0%, #7c3aed 100%);
+      --secondary-gradient: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+      --neutral-50:#f8fafc;
+      --neutral-900: #0f172a;
+      --pink-accent: #fbcfe8
+      --review-bg: #fef3c7;
+      --pink-accent: #facc15;
+    }
+    
+    .header { 
+      background: var(--header-purple); 
+      color: white; 
+      padding: 1rem 0; 
+      position: sticky; 
+      top: 0; 
+      z-index: 100; 
+      box-shadow: 0 4px 30px rgba(245, 158, 11, 0.4);
+    }
+    .nav-container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.8rem; font-weight: 700; text-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+    .nav-menu { display: flex; list-style: none; gap: 2rem; }
+    .nav-menu a { color: white; text-decoration: none; font-weight: 500; transition: all 0.3s; padding: 0.5rem 1rem; border-radius: 25px; }
+    .nav-menu a:hover { background: rgba(255,255,255,0.2); }
+    .mobile-menu { display: none; font-size: 1.5rem; cursor: pointer; }
+
+    .hero { background: linear-gradient(135deg, #5b21b6 0%, #a78bfa 100%); color: white; padding: 5rem 2rem 3rem; text-align: center; }
+    .hero-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .hero-content h1 { font-size: 3.5rem; margin-bottom: 1.5rem; line-height: 1.2; }
+    .hero-content p { font-size: 1.3rem; margin-bottom: 2rem; opacity: 0.95; }
+    .cta-btn { background: var(--ecell-green); color: white; padding: 1rem 2.5rem; border: none; border-radius: 50px; font-size: 1.2rem; font-weight: 600; cursor: pointer; transition: all 0.3s; text-decoration: none; display: inline-block; }
+    .cta-btn:hover { background: #16a34a; transform: translateY(-2px); box-shadow: 0 10px 25px rgba(34,197,94,0.3); }
+    .hero-image { text-align: right; }
+    .hero-image img { max-width: 100%; height: 400px; object-fit: cover; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+
+    .filters-section { max-width: 1200px; margin: 0 auto; padding: 3rem 2rem; background: white; border-radius: 20px; margin-bottom: 3rem; box-shadow: 0 10px 40px rgba(0,0,0,0.05); }
+    .filters-container { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+    .search-box { flex: 1; min-width: 250px; }
+    .search-box input { width: 100%; padding: 1rem 1.5rem; border: 2px solid #e2e8f0; border-radius: 50px; font-size: 1rem; outline: none; transition: all 0.3s; }
+    .search-box input:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,0.1); }
+    .filter-group { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .filter-btn { padding: 0.75rem 1.5rem; border: 2px solid #e2e8f0; background: white; border-radius: 25px; cursor: pointer; transition: all 0.3s; font-weight: 500; }
+    .filter-btn.active, .filter-btn:hover { background: #3b82f6; color: white; border-color: #3b82f6; }
+
+    .this-week-section { max-width: 1200px; margin: 0 auto 3rem; padding: 3rem 2rem; background:linear-gradient(135deg, #fff5f8 0%, #fde7f0 100%); border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.05); }
+    .week-title { text-align: center; font-size: 2.5rem; margin-bottom: 2rem; color: var(--neutral-900); }
+    .week-events-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 2rem; }
+
+    .events-grid { max-width: 1200px; margin: 0 auto; padding: 0 2rem 3rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 2rem; }
+    .event-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.08); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); cursor: pointer; }
+    .event-card:hover { transform: translateY(-10px); box-shadow: 0 25px 60px rgba(0,0,0,0.15); }
+    .event-image { height: 200px; width: 100%; object-fit: cover; }
+    .event-content { padding: 1.5rem; }
+    .event-title { font-size: 1.4rem; font-weight: 600; margin-bottom: 0.5rem; color: #1e293b; }
+    .event-meta { display: flex; gap: 1rem; margin-bottom: 1rem; font-size: 0.95rem; color: #64748b; }
+    .category-tag { background: var(--primary-gradient); color: white; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.8rem; font-weight: 500; }
+    .council-tag { padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.8rem; font-weight: 500; color: white; margin-left: 0.5rem; }
+    .contact-info { font-size: 0.9rem; color: #059669; margin-top: 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
+    .view-details { background: var(--ecell-green); color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 25px; cursor: pointer; font-weight: 500; width: 100%; margin-top: 1rem; transition: all 0.3s; }
+    .view-details:hover { background: #16a34a; transform: translateY(-2px); }
+
+    .councils-section { max-width: 1200px; margin: 4rem auto; padding: 0 2rem; }
+    .councils-title { text-align: center; font-size: 2.5rem; margin-bottom: 3rem; color: #1e293b; }
+    .councils-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem; }
+    .council-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.08); transition: all 0.4s; position: relative; }
+    .council-card:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgba(0,0,0,0.15); }
+    .council-image { height: 180px; width: 100%; object-fit: cover; }
+    .council-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(45deg, rgba(0,0,0,0.4), rgba(0,0,0,0.2)); display: flex; flex-direction: column; justify-content: center; align-items: center; color: white; opacity: 0; transition: opacity 0.3s; }
+    .council-card:hover .council-overlay { opacity: 1; }
+    .council-logo { font-size: 3.5rem; margin-bottom: 1rem; }
+    .council-name { font-size: 1.6rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .council-desc { color: #64748b; margin-bottom: 1rem; padding: 0 1rem; }
+    .council-social { display: flex; gap: 0.5rem; margin-bottom: 1rem; justify-content: center; }
+    .insta-link { color: #e4405f; font-size: 1.1rem; transition: all 0.3s; text-decoration: none; display: flex; align-items: center; gap: 0.5rem; }
+    .insta-link:hover { color: #c13584; transform: scale(1.05); }
+    .council-events { background: var(--ecell-green); color: white; border: none; padding: 1rem 2rem; border-radius: 25px; cursor: pointer; font-weight: 500; transition: all 0.3s; width: 100%; }
+    .council-events:hover { background: #16a34a; transform: translateY(-2px); }
+
+    .reviews-section { max-width: 1200px; margin: 4rem auto; padding: 0 2rem; background: var(--review-bg); border-radius: 20px; }
+    .reviews-title { text-align: center; font-size: 2.5rem; margin-bottom: 3rem; color: var(--neutral-900); }
+    .reviews-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 2rem; }
+    .review-card { background: white; border-radius: 20px; padding: 2rem; box-shadow: 0 10px 40px rgba(0,0,0,0.08); }
+    .review-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+    .review-avatar { width: 50px; height: 50px; border-radius: 50%; background: var(--primary-gradient); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 1.2rem; }
+    .stars { color: var(--yellow-accent); }
+    .review-text { color: #64748b; line-height: 1.7; }
+
+    .why-us-section { max-width: 1200px; margin: 4rem auto; padding: 4rem 2rem; background: white; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.05); }
+    .why-title { text-align: center; font-size: 2.5rem; margin-bottom: 3rem; color: #1e293b; }
+    .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+    .why-card { text-align: center; padding: 2rem; }
+    .why-icon { font-size: 4rem; background: var(--secondary-gradient); color: white; width: 100px; height: 100px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; }
+
+    .footer { background: var(--neutral-900); color: white; padding: 3rem 2rem 1.5rem; margin-top: 5rem; }
+    .footer-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+    .footer-section h3 { margin-bottom: 1rem; color: #60a5fa; }
+    .social-icons { display: flex; gap: 1rem; }
+    .social-icons i { font-size: 1.5rem; color: #94a3b8; transition: color 0.3s; }
+    .social-icons i:hover { color: #60a5fa; }
+
+    .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; }
+    .modal-content { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; max-width: 600px; width: 90%; max-height: 90vh; overflow-y: auto; border-radius: 20px; padding: 2rem; animation: slideIn 0.3s ease; }
+    @keyframes slideIn { from { opacity: 0; transform: translate(-50%, -60%); } to { opacity: 1; transform: translate(-50%, -50%); } }
+    .close-modal { position: absolute; right: 1.5rem; top: 1.5rem; font-size: 2rem; cursor: pointer; color: #94a8b8; }
+    .event-detail-title { font-size: 2.2rem; margin-bottom: 1rem; color: #1e293b; }
+    .event-detail-meta { display: flex; gap: 1.5rem; margin-bottom: 2rem; font-size: 1.1rem; color: #64748b; flex-wrap: wrap; }
+    .register-btn { background: var(--ecell-green); color: white; border: none; padding: 1rem 2.5rem; border-radius: 50px; font-size: 1.2rem; font-weight: 600; cursor: pointer; margin-right: 1rem; transition: all 0.3s; }
+    .register-btn:hover { background: #16a34a; transform: translateY(-2px); }
+
+    @media (max-width: 768px) {
+      .nav-menu { display: none; }
+      .mobile-menu { display: block; }
+      .hero-container { grid-template-columns: 1fr; gap: 2rem; text-align: center; }
+      .hero-content h1 { font-size: 2.5rem; }
+      .filters-container { flex-direction: column; align-items: stretch; }
+      .search-box { min-width: auto; }
+      .events-grid, .councils-grid, .week-events-grid, .reviews-grid { grid-template-columns: 1fr; padding: 0 1rem; }
+      .event-detail-meta { flex-direction: column; gap: 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="nav-container">
+      <div class="logo">UNIVENT</div>
+      <ul class="nav-menu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#councils">Councils</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#this-week">This Week</a></li>
+      </ul>
+      <div class="mobile-menu">☰</div>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-container">
+      <div class="hero-content">
+        <h1>Discover university events effortlessly</h1>
+        <p>Workshops • Seminars • Cultural Fests • Council Activities<br>Find events happening around your campus — all in one place.</p>
+        <a href="#events" class="cta-btn">🔵 Explore Events</a>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8dGVjaCUyMGV2ZW50fGVufDB8fDB8fHww&w=800&fit=crop" alt="Vibrant campus event with students participating">
+      </div>
+    </div>
+  </section>
+
+  <section class="filters-section">
+    <div class="filters-container">
+      <div class="search-box">
+        <input type="text" placeholder="Search events by name..." id="searchInput">
+      </div>
+      <div class="filter-group">
+        <div class="filter-btn active" data-filter="all">All</div>
+        <div class="filter-btn" data-filter="tech">Technical</div>
+        <div class="filter-btn" data-filter="cultural">Cultural</div>
+        <div class="filter-btn" data-filter="workshop">Workshop</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="this-week-section" id="this-week">
+    <h2 class="week-title">📅 Events This Week</h2>
+    <div class="week-events-grid" id="weekEventsGrid"></div>
+  </section>
+
+  <section class="events-grid" id="events"></section>
+
+  <section class="councils-section" id="councils">
+    <h2 class="councils-title">🏛️ Campus Councils</h2>
+    <div class="councils-grid"></div>
+  </section>
+
+  <section class="reviews-section" id="reviews">
+    <h2 class="reviews-title">⭐ Student Reviews</h2>
+    <div class="reviews-grid"></div>
+  </section>
+
+  <section class="why-us-section" id="why-us">
+    <h2 class="why-title">Why UNIVENT Exists</h2>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">🎯</div>
+        <h3>One Place for All Events</h3>
+        <p>No more missing out on amazing campus opportunities. Everything in one place.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">⚡</div>
+        <h3>Real-Time Updates</h3>
+        <p>Get notified about events happening this week and never miss registration deadlines.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">👥</div>
+        <h3>Student Reviews</h3>
+        <p>Read what fellow students say about events, clubs, and councils before attending.</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="eventModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeModal()">&times;</span>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>UNIVENT</h3>
+        <p>Made for students ❤️<br>Discover • Connect • Celebrate</p>
+      </div>
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <p><a href="#" style="color:#94a3b8;">Home</a> | <a href="#" style="color:#94a3b8;">Events</a> | <a href="#" style="color:#94a3b8;">Councils</a></p>
+      </div>
+      <div class="footer-section">
+        <h3>Follow Us</h3>
+        <div class="social-icons">
+          <i class="fab fa-instagram"></i>
+          <i class="fab fa-twitter"></i>
+          <i class="fab fa-discord"></i>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const eventsData = [
+      { id: 1, title: "AI Workshop 2026", category: "tech", council: "IEEE", date: "20 Jan", time: "10 AM", location: "Seminar Hall A", contact: "+91 98765 43210",
+        img: "https://images.unsplash.com/photo-1677442136019-21780ecad995?ixlib=rb-4.0.3&w=400&h=200&fit=crop", desc: "Intro to Machine Learning & hands-on coding with Python and TensorFlow.", schedule: "10:00 AM - Introduction\n11:00 AM - Hands-on Session\n01:00 PM - Q&A" },
+      { id: 2, title: "Creative Writing Contest", category: "cultural", council: "WRITER CLUB", date: "22 Jan", time: "4 PM", location: "Library Hall", contact: "+91 87654 32109",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfVp7jFMBv4CzS2drnt1e-YAswJWQdtpv5eA&s", desc: "Showcase your storytelling skills in our annual writing competition.", schedule: "04:00 PM - Submissions\n05:30 PM - Judging\n07:00 PM - Awards" },
+      { id: 3, title: "Startup Pitch Fest", category: "workshop", council: "ECELL", date: "24 Jan", time: "2 PM", location: "Entrepreneurship Cell", contact: "+91 76543 21098",
+        img: "https://img.freepik.com/free-vector/hand-drawn-innovation-concept-with-rocket_23-2149172234.jpg?semt=ais_hybrid&w=400&h=200&fit=crop", desc: "Pitch your startup ideas to investors and mentors.", schedule: "02:00 PM - Pitch Training\n04:00 PM - Pitch Round\n06:00 PM - Feedback" },
+      { id: 4, title: "Web Dev Bootcamp", category: "tech", council: "CSI", date: "25 Jan", time: "9 AM", location: "Lab 101", contact: "+91 65432 10987",
+        img: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?ixlib=rb-4.0.3&w=400&h=200&fit=crop", desc: "Full-stack development workshop with React and Node.js.", schedule: "09:00 AM - Frontend\n12:00 PM - Backend\n03:00 PM - Deployment" },
+      { id: 5, title: "Android Workshop", category: "tech", council: "GDG", date: "27 Jan", time: "11 AM", location: "Android Lab", contact: "+91 54321 09876",
+        img: "https://images.unsplash.com/photo-1607252650355-f7fd0460ccdb?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8YW5kcm9pZHxlbnwwfHwwfHx8MA%3D%3D&w=400&h=200&fit=crop", desc: "Build your first Android app with modern tools.", schedule: "11:00 AM - Setup\n01:00 PM - UI Design\n03:00 PM - Features" },
+      { id: 6, title: "DSA Contest", category: "tech", council: "GFG", date: "28 Jan", time: "6 PM", location: "Main Hall", contact: "+91 43210 98765",
+        img: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?ixlib=rb-4.0.3&w=400&h=200&fit=crop", desc: "Competitive programming challenge with cash prizes.", schedule: "06:00 PM - Contest\n08:00 PM - Results\n09:00 PM - Prizes" },
+      { id: 7, title: "Cultural Fest 2026", category: "cultural", council: "STUDENT COUNCIL", date: "21 Jan", time: "12 PM", location: "Main Auditorium", contact: "+91 98765 12345",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSHBtJW-BvhGNOlsf-vrtMit53n0A9UQpxN_w&s &w=400&h=200&fit=crop", desc: "Annual cultural extravaganza with dance, music, drama & fashion shows.", schedule: "12:00 PM - Dance Competition\n02:00 PM - Music Performances\n04:00 PM - Drama\n06:00 PM - Fashion Show & Awards" }
+    ];
+
+    const councilsData = [
+      { name: "CSI", icon: "🔰", desc: "Computer Society of India - Coding contests, hackathons & tech talks", color: "var(--csi-blue)", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0GKg0l0ajvdudgwDGHs14t3l__UM5fig2xQ&s&w=400&h=180&fit=crop", insta: "@csi_campus" },
+      { name: "IEEE", icon: "🔷", desc: "Institute of Electrical & Electronics Engineers - AI, Robotics & Projects", color: "var(--ieee-orange)", img: "https://cdn.hk01.com/di/media/images/2855260/org/46fdc0955630a6c5015821285d7749d1.jpg/uXmvKaolyBnhZ1Pk0rCEkrFMkCjEbg7fWBwor1gcKK8?v=w1280r16_9&w=400&h=180&fit=crop", insta: "@ieee_college" },
+      { name: "ACM", icon: "💠", desc: "Association for Computing Machinery - Competitive programming & research", color: "var(--acm-teal)", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTljJ5NT1AsuAYstDV-B2Po7tjc8N5Gf1GVfw&s &w=400&h=180&fit=crop", insta: "@acm_chapter" },
+      { name: "WRITER CLUB", icon: "✍️", desc: "Creative writing workshops, contests & literary events", color: "var(--writer-purple)", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3d0NXampd01K9x2SNokqOe3cDYjM1zEekWA&s&w=400&h=180&fit=crop", insta: "@writerclub_uni" },
+      { name: "ECELL", icon: "🚀", desc: "Entrepreneurship Cell - Startup incubation & pitch events", color: "var(--ecell-green)", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShy9z7Ingg2oRhZhdPiwojKCGCBkXVoDZxdw&s&w=400&h=180&fit=crop", insta: "@ecell_campus" },
+      { name: "GDG", icon: "📱", desc: "Google Developer Group - Android, Cloud & Web technologies", color: "var(--gdg-pink)", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrJ20Y03jPHKxgQ2HXQ36tGm9u62u4pedvpA&s&w=400&h=180&fit=crop", insta: "@gdg_college" },
+      { name: "GFG", icon: "⚡", desc: "GeeksforGeeks Student Chapter - DSA contests & interview prep", color: "var(--gfg-red)", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSeK8vMKB5FBeF5TPqkTWh2SWWX9zHzCHL4kQ&s&w=400&h=180&fit=crop", insta: "@gfg_chapter" },
+      { name: "STUDENT COUNCIL", icon: "🎭", desc: "Student Council - Cultural fests, freshers party, sports & all campus events", color: "var(--student-council-gold)", img: "https://static.wixstatic.com/media/38f414_927da7d7b7a24155990d6cd7cdf6f324~mv2.jpeg/v1/fill/w_178,h_176,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/WhatsApp%20Image%202021-05-17%20at%203_06_30%20PM%20.jpeg&w=400&h=180&fit=crop", insta: "@studentcouncil_uni" }
+    ];
+
+    const reviewsData = [
+      { name: "Priya S.", rating: 5, text: "Found the perfect tech workshops through this site! The AI workshop was amazing.", council: "IEEE", date: "Jan 15, 2026" },
+      { name: "Riya K.", rating: 5, text: "Love how everything is in one place. CSI events are top-notch!", council: "CSI", date: "Jan 14, 2026" },
+      { name: "Ananya R.", rating: 4, text: "The writing contest was incredible! Easy to register.", council: "WRITER CLUB", date: "Jan 13, 2026" },
+      { name: "Vidya M.", rating: 5, text: "DSA contest was intense but rewarding. GFG events rock!", council: "GFG", date: "Jan 12, 2026" }
+    ];
+
+    let filteredEvents = [...eventsData];
+    const currentWeekEvents = eventsData.slice(0, 4);
+
+    function getCouncilColor(councilName) {
+      const council = councilsData.find(c => c.name === councilName);
+      return council ? council.color : 'var(--primary-gradient)';
+    }
+
+    function renderEvents(events, containerSelector) {
+      document.querySelector(containerSelector).innerHTML = events.map(event => `
+        <div class="event-card" data-category="${event.category}" data-council="${event.council}">
+          <img src="${event.img}" class="event-image" alt="${event.title}" onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&w=400&h=200&fit=crop'">
+          <div class="event-content">
+            <h3 class="event-title">${event.title}</h3>
+            <div class="event-meta">
+              <span><i class="fas fa-calendar"></i> ${event.date} | ${event.time}</span>
+              <span><i class="fas fa-map-marker-alt"></i> ${event.location}</span>
+            </div>
+            <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem;">
+              <span class="category-tag">${event.category.toUpperCase()}</span>
+              <span class="council-tag" style="background: ${getCouncilColor(event.council)};">${event.council}</span>
+            </div>
+            <div class="contact-info">
+              <i class="fas fa-phone"></i> ${event.contact}
+            </div>
+            <button class="view-details" onclick="openEventModal(${event.id})">
+              <i class="fas fa-eye"></i> View Details
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderCouncils() {
+      document.querySelector('.councils-grid').innerHTML = councilsData.map(council => `
+        <div class="council-card">
+          <img src="${council.img}" class="council-image" alt="${council.name} council students" onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&w=400&h=180&fit=crop'">
+          <div class="council-overlay">
+            <div class="council-logo">${council.icon}</div>
+            <h3 class="council-name">${council.name}</h3>
+          </div>
+          <div style="padding: 2rem;">
+            <h3 class="council-name" style="color: ${council.color}; font-size: 1.8rem;">${council.name}</h3>
+            <p class="council-desc">${council.desc}</p>
+            <div class="council-social">
+              <a href="https://instagram.com/${council.insta.replace('@','')}" target="_blank" class="insta-link" title="Follow on Instagram">
+                <i class="fab fa-instagram"></i> ${council.insta}
+              </a>
+            </div>
+            <button class="council-events" style="background: ${council.color};" onclick="filterByCouncil('${council.name}')">
+              View ${council.name} Events
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderReviews() {
+      document.querySelector('.reviews-grid').innerHTML = reviewsData.map(review => `
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-avatar">${review.name.charAt(0)}</div>
+            <div>
+              <h4 style="margin: 0; color: #1e293b;">${review.name}</h4>
+              <div class="stars">${'★'.repeat(review.rating)}${'☆'.repeat(5-review.rating)}</div>
+              <span style="color: ${getCouncilColor(review.council)}; font-weight: 500;">${review.council}</span>
+            </div>
+          </div>
+          <p class="review-text">${review.text}</p>
+          <small style="color: #94a3b8;">${review.date}</small>
+        </div>
+      `).join('');
+    }
+
+    function openEventModal(id) {
+      const event = eventsData.find(e => e.id === id);
+      document.getElementById('modalContent').innerHTML = `
+        <h2 class="event-detail-title">${event.title}</h2>
+        <div class="event-detail-meta">
+          <span><i class="fas fa-calendar"></i> ${event.date} | ${event.time}</span>
+          <span><i class="fas fa-map-marker-alt"></i> ${event.location}</span>
+          <span><i class="fas fa-users"></i> <span style="color: ${getCouncilColor(event.council)}; font-weight: 600;">${event.council}</span></span>
+          <span><i class="fas fa-phone"></i> ${event.contact}</span>
+        </div>
+        <img src="${event.img}" style="width:100%; border-radius:15px; margin:2rem 0;" onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&w=600&fit=crop'">
+        <h3 style="color:#1e293b; margin:2rem 0 1rem 0;"><i class="fas fa-info-circle"></i> About Event</h3>
+        <p style="font-size:1.1rem; color:#64748b; line-height:1.7;">${event.desc}</p>
+        <h3 style="color:#1e293b; margin:2rem 0 1rem 0;"><i class="fas fa-clock"></i> Schedule</h3>
+        <pre style="background:#f8fafc; padding:1.5rem; border-radius:10px; font-family:monospace; color:#64748b;">${event.schedule}</pre>
+        <div style="display:flex; gap:1rem; margin-top:2rem; flex-wrap: wrap;">
+          <button class="register-btn" onclick="alert('✅ Registration Successful! Check your email.')">
+            <i class="fas fa-check-circle"></i> Register Now
+          </button>
+          <button class="register-btn" style="background:#3b82f6;" onclick="alert('📅 Added to Calendar!')">
+            <i class="fas fa-calendar-plus"></i> Add to Calendar
+          </button>
+          <a href="tel:${event.contact}" class="register-btn" style="background:#ef4444; text-decoration: none;">
+            <i class="fas fa-phone"></i> Call Contact
+          </a>
+        </div>
+      `;
+      document.getElementById('eventModal').style.display = 'block';
+    }
+
+    function closeModal() {
+      document.getElementById('eventModal').style.display = 'none';
+    }
+
+    function filterByCouncil(councilName) {
+      filteredEvents = eventsData.filter(event => event.council === councilName);
+      renderEvents(filteredEvents, '.events-grid');
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelector('.filter-btn[data-filter="all"]').classList.add('active');
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        filteredEvents = filter === 'all' ? eventsData : eventsData.filter(e => e.category === filter);
+        renderEvents(filteredEvents, '.events-grid');
+      });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      const query = e.target.value.toLowerCase();
+      filteredEvents = eventsData.filter(event => 
+        event.title.toLowerCase().includes(query) || 
+        event.location.toLowerCase().includes(query) ||
+        event.council.toLowerCase().includes(query)
+      );
+      renderEvents(filteredEvents, '.events-grid');
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    window.onclick = (e) => {
+      const modal = document.getElementById('eventModal');
+      if (e.target === modal) closeModal();
+    };
+
+    renderEvents(currentWeekEvents, '#weekEventsGrid');
+    renderEvents(eventsData, '.events-grid');
+    renderCouncils();
+    renderReviews();
+  </script>
+</body>
+</html>
